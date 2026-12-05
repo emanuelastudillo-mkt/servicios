@@ -1,12 +1,38 @@
 {
-  "updatedAt": "2026-11-06T00:53:24.268Z",
-  "checkedAt": "2026-12-04T19:04:31.873Z",
+  "updatedAt": "2026-12-05T18:47:27.016Z",
+  "checkedAt": "2026-12-05T18:47:27.016Z",
   "source": {
     "spreadsheetId": "1W57cUM6iFoMkjhzJeTsCp3AKWBc46k7Xesxh5mUihZs",
     "servicesSheet": "Servicios_Web",
     "codesSheet": "Codigos_Web"
   },
   "services": [
+    {
+      "id": "auditoria-puntos-de-mejora-o-indispensables",
+      "title": "Auditoria Puntos de mejora o indispensables",
+      "description": "Revisar redes, mensaje, campañas activas y resultados",
+      "category": "Meta Ads",
+      "costo": 50000,
+      "presupuestoMinimo": 0,
+      "presupuestoMaximo": 0,
+      "details": [],
+      "kind": "auditoria"
+    },
+    {
+      "id": "crear-campana-integral-de-meta-por-unica-vez-embudo-completo",
+      "title": "Crear campaña integral de meta por unica vez, embudo completo.",
+      "description": "Configurar y segmentar contenidos para un grupo o producto, orientado a ventas",
+      "category": "Meta Ads",
+      "costo": 500000,
+      "presupuestoMinimo": 300000,
+      "presupuestoMaximo": 2000000,
+      "details": [
+        "Requisitos: Plataforma de meta ads configurada con metodo de pago // Tener una campaña activa // Tener contenidos aptos de productos o servicios"
+      ],
+      "kind": "normal"
+    }
+  ],
+  "inactiveServices": [
     {
       "id": "crear-cuenta-publicitaria-y-portfolio-metodo-de-pago-y-verificacion-de-negocio-digital",
       "title": "Crear cuenta publicitaria y portfolio + metodo de pago y verificacion de negocio digital.",
@@ -47,17 +73,6 @@
       "kind": "normal"
     },
     {
-      "id": "auditoria-puntos-de-mejora-o-indispensables",
-      "title": "Auditoria Puntos de mejora o indispensables",
-      "description": "Revisar redes, mensaje, campañas activas y resultados",
-      "category": "Meta Ads",
-      "costo": 40000,
-      "presupuestoMinimo": 0,
-      "presupuestoMaximo": 0,
-      "details": [],
-      "kind": "auditoria"
-    },
-    {
       "id": "actividad-cada-48hs-con-contenidos-anteriores",
       "title": "Actividad cada 48hs con contenidos anteriores",
       "description": "Compartir historias y reels anteriores",
@@ -95,22 +110,8 @@
         "Requisitos: Tener una campaña activa"
       ],
       "kind": "dashboard"
-    },
-    {
-      "id": "crear-campana-integral-de-meta-por-unica-vez-embudo-completo",
-      "title": "Crear campaña integral de meta por unica vez, embudo completo.",
-      "description": "Configurar y segmentar contenidos para un grupo o producto, orientado a ventas",
-      "category": "Meta Ads",
-      "costo": 500000,
-      "presupuestoMinimo": 300000,
-      "presupuestoMaximo": 2000000,
-      "details": [
-        "Requisitos: Plataforma de meta ads configurada con metodo de pago // Tener una campaña activa // Tener contenidos aptos de productos o servicios"
-      ],
-      "kind": "normal"
     }
   ],
-  "inactiveServices": [],
   "codes": [
     {
       "code": "ABCD",
