@@ -1,8 +1,8 @@
 'use strict';
 
-const CONFIG = Object.freeze({version:'v20-estrategia-digital',dataUrl:'./data.json',whatsappPhone:'5491167679509',email:'emanuel.astudillo@gmail.com'});
+const CONFIG = Object.freeze({version:'v21-disponibilidad',dataUrl:'./data.json',whatsappPhone:'5491167679509',email:'emanuel.astudillo@gmail.com'});
 const STORAGE_KEY = 'emanuel-plan-v20';
-const state = {services:[],codes:[],cart:{},discount:null,custom:false,customDescription:'',loadedAt:null,loadError:false};
+const state = {services:[],inactiveServices:[],codes:[],cart:{},discount:null,custom:false,customDescription:'',loadedAt:null,loadError:false};
 const els = {};
 let toastTimer;
 
@@ -72,7 +72,7 @@ async function loadData(){
     Object.keys(state.cart).forEach(id=>{if(!getService(id)||!Number.isSafeInteger(state.cart[id])||state.cart[id]<1)delete state.cart[id];});
     state.discount=state.codes.find(code=>code.key===state.savedCoupon)||null;
     if(state.discount){els.couponInput.value=state.discount.code;setCouponMsg('Código aplicado: '+state.discount.code,false);}
-  }catch(error){state.loadError=true;state.services=[];state.codes=[];state.discount=null;}
+  }catch(error){state.loadError=true;state.services=[];state.inactiveServices=[];state.codes=[];state.discount=null;}
   renderAll();els.servicesGrid.setAttribute('aria-busy','false');
 }
 
@@ -116,16 +116,44 @@ function renderAll(){
 }
 function renderServices(){
   const opened=new Set(Array.from(els.servicesGrid.querySelectorAll('details[open]')).map(details=>details.dataset.service));
-  els.serviceCount.textContent=state.loadError?'Catálogo no disponible':state.services.length+' servicios';
-  if(!state.services.length){els.servicesGrid.innerHTML=state.loadError?'<div class="loading-card"><strong>No pudimos cargar los servicios.</strong>Podés volver a intentarlo o armar una consulta personalizada.<br><button class="button button-dark" data-retry>Volver a cargar</button></div>':'<div class="loading-card"><strong>Estamos preparando nuevas opciones.</strong>Mientras tanto, podés contarme tu idea en el plan personalizado.</div>';return;}
+  const catalog = [
+    ...state.services.map(service => ({service, available:true})),
+    ...state.inactiveServices.map(service => ({service, available:false}))
+  ];
+  const count = state.inactiveServices.length
+    ? state.services.length + ' disponibles · ' + state.inactiveServices.length + ' no disponibles'
+    : state.services.length + ' servicios';
+  els.serviceCount.textContent = state.loadError ? 'Catálogo no disponible' : count;
+  if(!catalog.length){els.servicesGrid.innerHTML=state.loadError?'<div class="loading-card"><strong>No pudimos cargar los servicios.</strong>Podés volver a intentarlo o armar una consulta personalizada.<br><button class="button button-dark" data-retry>Volver a cargar</button></div>':'<div class="loading-card"><strong>Estamos preparando nuevas opciones.</strong>Mientras tanto, podés contarme tu idea en el plan personalizado.</div>';return;}
   const bonusKinds=getBonusKinds();
-  els.servicesGrid.innerHTML=state.services.map(service=>{
-    const view=presentation(service),bonus=bonusKinds.has(service.kind),qty=state.cart[service.id]||0;
+  els.servicesGrid.innerHTML=catalog.map(({service, available})=>{
+    const view=presentation(service),bonus=available&&bonusKinds.has(service.kind),qty=state.cart[service.id]||0;
     const details=service.details.flatMap(detail=>detail.split(/\s*\/\/\s*/)).map(detail=>detail.replace(/^Requisitos:\s*/i,'')).filter(Boolean);
     const descriptionChanged=view.description!==service.description;
     const requirements=`<details class="service-details" data-service="${escapeHtml(service.id)}" ${opened.has(service.id)?'open':''}><summary>Ver alcance y requisitos</summary><p class="source-description"><b>Tarea del catálogo:</b> ${escapeHtml(service.title)}</p>${descriptionChanged?'<p class="source-description">'+escapeHtml(service.description)+'</p>':''}${details.length?'<ul>'+details.map(detail=>'<li>'+escapeHtml(detail)+'</li>').join('')+'</ul>':''}</details>`;
     const budget=service.presupuestoMinimo?'Meta: mínimo <b>'+formatMoney(service.presupuestoMinimo)+'</b>'+(service.presupuestoMaximo?' · máximo '+formatMoney(service.presupuestoMaximo):''):'Sin inversión mínima en Meta para esta tarea.';
-    return `<article class="service-card ${bonus?'is-bonus':qty?'is-selected':''}" data-service-id="${escapeHtml(service.id)}"><div class="service-top"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON_PATHS[view.icon]}</svg></span><span class="service-category">${escapeHtml(service.category||'Estrategia digital')}</span></div><h3>${escapeHtml(view.title)}</h3><p class="service-description">${escapeHtml(view.description)}</p>${requirements}<div class="service-price">${bonus?'<s>'+formatMoney(service.costo)+'</s><strong>$0</strong><span class="bonus-label">Bonificado</span>':'<strong>'+formatMoney(service.costo)+'</strong><small>honorarios</small>'}</div><p class="service-meta">${bonus?'Incluido sin costo en tu selección actual.':budget}</p><button class="add-service" data-add="${escapeHtml(service.id)}" ${bonus?'disabled':''} aria-label="${escapeHtml((bonus?'Bonificado: ':qty?'Agregar otra unidad de ': 'Agregar a mi plan: ')+view.title)}">${bonus?'Incluido en tu plan':qty?'Agregar otra unidad · '+qty+' en tu plan':'Agregar a mi plan'}<span aria-hidden="true">${bonus?'✓':qty?'+':'↗'}</span></button></article>`;
+    const cardState = available ? (bonus ? 'is-bonus' : qty ? 'is-selected' : '') : 'is-unavailable';
+    const status = available
+      ? `<span class="service-category">${escapeHtml(service.category||'Estrategia digital')}</span>`
+      : '<span class="service-status">No disponible</span>';
+    let button;
+    if (!available) {
+      button = `<button class="add-service" disabled aria-label="${escapeHtml('No disponible: '+view.title)}">
+        No disponible
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+      </button>`;
+    } else {
+      button = `<button class="add-service" data-add="${escapeHtml(service.id)}" ${bonus?'disabled':''} aria-label="${escapeHtml((bonus?'Bonificado: ':qty?'Agregar otra unidad de ': 'Agregar a mi plan: ')+view.title)}">${bonus?'Incluido en tu plan':qty?'Agregar otra unidad · '+qty+' en tu plan':'Agregar a mi plan'}<span aria-hidden="true">${bonus?'✓':qty?'+':'↗'}</span></button>`;
+    }
+    return `<article class="service-card ${cardState}" data-service-id="${escapeHtml(service.id)}">
+      <div class="service-top"><span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${ICON_PATHS[view.icon]}</svg></span>${status}</div>
+      <h3>${escapeHtml(view.title)}</h3>
+      <p class="service-description">${escapeHtml(view.description)}</p>
+      ${requirements}
+      <div class="service-price">${bonus?'<s>'+formatMoney(service.costo)+'</s><strong>$0</strong><span class="bonus-label">Bonificado</span>':'<strong>'+formatMoney(service.costo)+'</strong><small>honorarios</small>'}</div>
+      <p class="service-meta">${bonus?'Incluido sin costo en tu selección actual.':budget}</p>
+      ${button}
+    </article>`;
   }).join('');
 }
 function renderCart(totals){

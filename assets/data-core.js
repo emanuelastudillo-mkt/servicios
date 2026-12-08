@@ -3,6 +3,7 @@ function normalizeDataset(data){
   const servicesRaw = data.services || data.servicios || data.Servicios_Web || data.SERVICIOS_WEB || [];
   const codesRaw = data.codes || data.codigos || data.códigos || data.Codigos_Web || data.Códigos_Web || data.cupones || data.descuentos || [];
   state.services = mapServiceRows(Array.isArray(servicesRaw) ? servicesRaw : []);
+  state.inactiveServices = mapServiceRows(Array.isArray(data.inactiveServices) ? data.inactiveServices : []);
   state.codes = mapCodeRows(Array.isArray(codesRaw) ? codesRaw : []);
 }
 

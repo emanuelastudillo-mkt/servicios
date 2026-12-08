@@ -9,7 +9,7 @@ La acción **Actualizar servicios desde Google Sheets** está definida en `.gith
 En **Servicios_Web** se leen `Nombre`, `Acciones`, `Costo`, `Requisitos`, `Presupuesto minimo mensual`, `Presupuesto maximo mensual` y `Estado`.
 
 - **Disponible:** aparece entre las tareas seleccionables.
-- **No disponible:** se conserva en `inactiveServices` del JSON y queda fuera del catálogo seleccionable.
+- **No disponible:** se muestra después de los servicios disponibles, con una etiqueta visible y el botón deshabilitado. Sus datos se conservan en `inactiveServices` del JSON. Se pueden consultar sus detalles, pero no agregarlo al presupuesto.
 - Usá `-` o una celda vacía para presupuestos publicitarios que no correspondan. El costo debe tener un número explícito; cero es válido.
 - Los precios en formato argentino se convierten correctamente: `$30.000` equivale a 30000.
 - Los servicios existentes conservan su ID al mantener el nombre. Si necesitás cambiar nombres sin perder la selección guardada de clientes, podés añadir una columna `id` con el identificador estable. No se agregó esa columna automáticamente.
@@ -28,7 +28,7 @@ La pestaña **Otros** no se consulta. No se escribe nada en Google Sheets ni se 
 
 Se conserva la publicación existente desde `main` y la raíz `/`. No se reconstruye el repositorio desde la copia local: las carpetas de ejemplo del repositorio, incluida `facilauto`, permanecen intactas.
 
-Si la descarga o validación falla, la acción muestra un error y no reemplaza el catálogo con datos vacíos o parciales. Si todas las filas dicen explícitamente `No disponible`, el catálogo queda sin tareas disponibles; el plan personalizado continúa funcionando. Una pestaña de servicios sin filas se considera un error. Una pestaña de códigos con encabezados y sin filas desactiva los cupones.
+Si la descarga o validación falla, la acción muestra un error y no reemplaza el catálogo con datos vacíos o parciales. Si todas las filas dicen explícitamente `No disponible`, todas las tarjetas se muestran deshabilitadas y el plan personalizado continúa funcionando. Una pestaña de servicios sin filas se considera un error. Una pestaña de códigos con encabezados y sin filas desactiva los cupones.
 
 ## Comprobar o ejecutar localmente
 

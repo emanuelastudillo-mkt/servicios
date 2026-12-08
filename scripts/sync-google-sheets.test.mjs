@@ -61,6 +61,15 @@ test('Sitemap updates only the public homepage entry',()=>{
   assert.ok(updateSitemap(xml,'2026-09-06').includes('<lastmod>2026-09-06</lastmod>'));
   assert.throws(()=>updateSitemap('<urlset/>','2026-09-06'),/portada/);
 });
+
+test('Changes to unavailable services now count as visible catalog changes',()=>{
+  const first=createDataset(services,codes,previous,date);
+  const changed=createDataset(services.replace('Preparar catálogo','Preparar catálogo ampliado'),codes,first.dataset,date);
+  assert.deepEqual(changed.dataset.services,first.dataset.services);
+  assert.equal(changed.dataset.inactiveServices[0].description,'Preparar catálogo ampliado');
+  assert.equal(changed.contentChanged,true);
+  assert.equal(changed.visibleChanged,true);
+});
 test('A rejected sheet leaves both files intact; valid sync writes matching content',async()=>{
   const directory=await fs.mkdtemp(path.join(os.tmpdir(),'emanuel-sheets-test-'));
   const original=JSON.stringify(previous),xml='<urlset><url><loc>https://emanuelmkt.com.ar/</loc><lastmod>2026-01-01</lastmod></url></urlset>';

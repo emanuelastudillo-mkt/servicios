@@ -84,7 +84,7 @@ export function createDataset(servicesCsv,codesCsv,previous={},now=new Date()){
   });
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   const contentChanged=!same(services,previous.services)||!same(codes,previous.codes)||!same(inactiveServices,previous.inactiveServices||[]);
-  const visibleChanged=!same(services,previous.services);
+  const visibleChanged=!same(services,previous.services)||!same(inactiveServices,previous.inactiveServices||[]);
   const dataset={updatedAt:contentChanged?now.toISOString():previous.updatedAt||now.toISOString(),checkedAt:now.toISOString(),source:{spreadsheetId:SHEETS.id,servicesSheet:'Servicios_Web',codesSheet:'Codigos_Web'},services,inactiveServices,codes};
   return {dataset,contentChanged,visibleChanged};
 }

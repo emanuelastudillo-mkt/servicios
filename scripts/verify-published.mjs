@@ -9,7 +9,7 @@ for(let attempt=0;attempt<24;attempt++){
     const response=await fetch(`https://${domain}/data.json?sync=${encodeURIComponent(expected.checkedAt)}&attempt=${attempt}`,{signal:AbortSignal.timeout(15000),cache:'no-store'});
     if(!response.ok)throw new Error('HTTP '+response.status);
     const actual=await response.json();
-    if(actual.checkedAt===expected.checkedAt&&JSON.stringify(actual.services)===JSON.stringify(expected.services)&&JSON.stringify(actual.codes)===JSON.stringify(expected.codes)){
+    if(actual.checkedAt===expected.checkedAt&&JSON.stringify(actual.services)===JSON.stringify(expected.services)&&JSON.stringify(actual.inactiveServices||[])===JSON.stringify(expected.inactiveServices||[])&&JSON.stringify(actual.codes)===JSON.stringify(expected.codes)){
       console.log('Publicación verificada: '+expected.services.length+' servicios y '+expected.codes.length+' códigos en https://'+domain+'/');process.exit(0);
     }
     lastError=new Error('El hosting todavía muestra la versión anterior.');
