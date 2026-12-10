@@ -107,7 +107,7 @@ function parseDiscount(value, type){
   const raw = cleanText(value); if (!raw) return null;
   const typeN = normalize(type);
   const isPercent = raw.includes('%') || typeN.includes('porcentaje') || typeN.includes('percent') || typeN.includes('%');
-  const isFixed = typeN.includes('monto') || typeN.includes('fijo') || typeN.includes('pesos') || typeN.includes('ars') || raw.includes('$');
+  const isFixed = typeN === 'fixed' || typeN.includes('monto') || typeN.includes('fijo') || typeN.includes('pesos') || typeN.includes('ars') || raw.includes('$');
   const amount = parseMoney(raw); if (!amount) return null;
   if (isPercent || (!isFixed && amount <= 100)) return { type: 'percent', value: amount };
   return { type: 'fixed', value: amount };

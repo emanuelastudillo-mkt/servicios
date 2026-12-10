@@ -1,4 +1,4 @@
-WEB EMANUEL ASTUDILLO — REDISEÑO 06/09/2026
+WEB EMANUEL ASTUDILLO — COTIZADOR 10/12/2026
 
 La versión estática incluye la conexión a Google Sheets mediante GitHub Actions. La ejecución se comprueba en Actions del repositorio emanuelastudillo-mkt/servicios.
 
@@ -13,6 +13,8 @@ ARCHIVOS NECESARIOS
 - assets/data-core.js
 - assets/favicon.svg
 - assets/emanuel-astudillo.png
+- assets/plan-digital.png (vista previa al compartir el enlace)
+- assets/fonts/ (tipografías variables y licencias)
 - data.json (generado desde Google Sheets)
 - favicon.ico y CNAME (sin cambios)
 
@@ -25,8 +27,9 @@ No borres ni reemplaces las carpetas Diego, Gonzalo, Sabrina y Tito. No se modif
 
 DATOS CONECTADOS Y REGLAS CONSERVADAS
 El catálogo sigue leyendo ./data.json. GitHub Actions lo actualiza desde Servicios_Web y Codigos_Web todos los días a las 07:17 de Argentina. La planilla no se modifica. Los precios, presupuestos, descripciones, requisitos y códigos reflejan la fuente; Estado controla la disponibilidad. Se conservan los IDs de servicios existentes y las reglas de cálculo. Ver SINCRONIZACION-SHEETS.md.
-- 1 tarea paga normal: auditoría bonificada.
-- 2 tareas pagas normales distintas: dashboard bonificado.
+- 1 tarea paga normal: auditoría bonificada si está disponible.
+- 2 tareas pagas normales distintas: panel de campañas bonificado si está disponible.
+- Los servicios en pausa siguen visibles y se pueden consultar, pero quedan fuera del cálculo.
 - Auditoría y dashboard no activan por sí mismos esos beneficios.
 - Los descuentos afectan los honorarios, no la inversión mínima en Meta.
 - La inversión mínima se suma por tarea y cantidad conforme a la lógica original.
@@ -49,7 +52,7 @@ Ejemplo si Python está instalado:
 python -m http.server 4173 --bind 127.0.0.1
 Abrir http://127.0.0.1:4173/
 
-La tipografía se carga desde Google Fonts, con fuentes locales de reemplazo cuando no hay conexión. Los gráficos y efectos son CSS/SVG, sin videos ni librerías de animación. Se respeta la preferencia de movimiento reducido.
+La web sirve los archivos WOFF2 de Manrope y DM Sans desde assets/fonts/, con sus licencias SIL OFL. Los gráficos y efectos son CSS/SVG y respetan la preferencia de movimiento reducido.
 
 RESPALDO Y VERIFICACIÓN (FUERA DE ESTA CARPETA)
 ../respaldos/antes-del-rediseno-2026-09-06/ contiene el index.html y el README anteriores, más el inventario SHA-256 de los 48 archivos originales.

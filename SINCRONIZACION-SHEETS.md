@@ -9,10 +9,10 @@ La acción **Actualizar servicios desde Google Sheets** está definida en `.gith
 En **Servicios_Web** se leen `Nombre`, `Acciones`, `Costo`, `Requisitos`, `Presupuesto minimo mensual`, `Presupuesto maximo mensual` y `Estado`.
 
 - **Disponible:** aparece entre las tareas seleccionables.
-- **No disponible:** se muestra después de los servicios disponibles, con una etiqueta visible y el botón deshabilitado. Sus datos se conservan en `inactiveServices` del JSON. Se pueden consultar sus detalles, pero no agregarlo al presupuesto.
+- **No disponible:** se muestra en «Servicios en pausa», después del cotizador, con su precio, detalles y botón deshabilitado. Se conserva en `inactiveServices`. Si una tarea guardada pasa a estar en pausa, la web la descuenta del plan y le avisa al cliente al volver a abrirlo.
 - Usá `-` o una celda vacía para presupuestos publicitarios que no correspondan. El costo debe tener un número explícito; cero es válido.
 - Los precios en formato argentino se convierten correctamente: `$30.000` equivale a 30000.
-- Los servicios existentes conservan su ID al mantener el nombre. Si necesitás cambiar nombres sin perder la selección guardada de clientes, podés añadir una columna `id` con el identificador estable. No se agregó esa columna automáticamente.
+- Los servicios existentes conservan su ID al mantener el nombre. Si necesitás cambiar el nombre, podés añadir una columna `id` con el identificador existente. Así se conservan la selección guardada, la categoría y el tipo de bonificación. Los nombres e identificadores deben ser únicos.
 
 En **Codigos_Web** se leen `Codigo` y `Descuento aplicado`. Usá porcentajes como `10%` o montos fijos como `$5.000`. Los descuentos se aplican a los honorarios conforme a las reglas existentes.
 
@@ -20,11 +20,11 @@ La pestaña **Otros** no se consulta. No se escribe nada en Google Sheets ni se 
 
 ## Cómo se actualiza
 
-1. Ejecuta las pruebas del conversor.
+1. Descarga solo los archivos necesarios para el catálogo y ejecuta las pruebas del conversor.
 2. Descarga ambas pestañas y valida sus columnas, estados, valores y duplicados.
 3. Actualiza únicamente `data.json` y, cuando cambia el contenido visible, la fecha de la portada en `sitemap.xml`.
 4. Guarda un commit en `main`. `checkedAt` registra cada lectura exitosa; `updatedAt` cambia cuando cambian los datos. No se inventa una nueva fecha SEO si el contenido visible sigue igual.
-5. Solicita explícitamente una compilación de GitHub Pages y verifica que el JSON publicado coincida con el generado. Esto es necesario porque un push con `GITHUB_TOKEN` no dispara por sí solo la compilación de Pages basada en una rama. [Publicación por rama](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), [API de compilación](https://docs.github.com/en/rest/pages/pages#request-a-github-pages-build).
+5. Comprueba si GitHub Pages ya recibió ese commit. Si no lo detecta, solicita una compilación explícita. Después verifica en el dominio los servicios activos, los inactivos, los descuentos y la fecha de lectura. [Publicación por rama](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), [API de compilación](https://docs.github.com/en/rest/pages/pages#request-a-github-pages-build).
 
 Se conserva la publicación existente desde `main` y la raíz `/`. No se reconstruye el repositorio desde la copia local: las carpetas de ejemplo del repositorio, incluida `facilauto`, permanecen intactas.
 

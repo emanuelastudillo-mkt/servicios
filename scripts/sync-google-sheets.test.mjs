@@ -48,6 +48,22 @@ test('Malformed headers, states, amounts, duplicate rows and invalid budgets abo
   assert.throws(()=>createDataset(services, codes+'\n"PROMO","20%"',previous,date),/duplicado/);
   assert.throws(()=>createDataset(services,codes.replace('10%','150%'),previous,date),/100%/);
 });
+test('Partial CSV rows and ambiguous discounts do not get published',()=>{
+  assert.throws(()=>parseCSV('a,b\n"1"2,3'),/comillas de cierre/);
+  assert.throws(()=>createDataset(services,codes+'\n"PARCIAL"',previous,date),/CSV incompleto/);
+  assert.throws(()=>createDataset(services,codes.replace('10%','$10%'),previous,date),/mezclar/);
+  assert.throws(()=>createDataset(services+'\n'+csv([['web','Otra web','10','-','-','-','Disponible']]),codes,previous,date),/duplicado/);
+  assert.deepEqual(createDataset(services,codes.replace('$5.000','$50'),previous,date).dataset.codes[1],{code:'FIJO',value:50,type:'fixed',active:true});
+});
+test('An explicit ID preserves category and bonus when a task changes name or status',()=>{
+  const first=createDataset(services,codes,previous,date).dataset;
+  const audit=first.services.find(item=>item.kind==='auditoria');
+  audit.category='Diagnóstico';
+  const renamed=csv([[...headers,'ID'],['Revisión de redes','Revisión','50000','','','','No disponible',audit.id]]);
+  const result=createDataset(renamed,codes,first,date).dataset.inactiveServices[0];
+  assert.equal(result.id,audit.id);assert.equal(result.kind,'auditoria');assert.equal(result.category,'Diagnóstico');
+  assert.equal(result.title,'Revisión de redes');assert.equal(result.costo,50000);
+});
 test('Unchanged content keeps updatedAt while recording the successful daily check',()=>{
   const first=createDataset(services,codes,previous,date);
   const next=createDataset(services,codes,first.dataset,new Date('2026-09-07T10:17:00Z'));

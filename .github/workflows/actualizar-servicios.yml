@@ -27,11 +27,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - name: Descargar el repositorio completo
+      - name: Descargar solo los archivos del catálogo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
           clean: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /CNAME
+            /data.json
+            /sitemap.xml
+            /scripts/sync-google-sheets.mjs
+            /scripts/sync-google-sheets.test.mjs
+            /scripts/verify-published.mjs
 
       - name: Preparar Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
@@ -55,12 +63,24 @@ jobs:
             git push origin HEAD:main
           fi
 
-      # GITHUB_TOKEN pushes do not automatically rebuild branch-based Pages.
-      # Request its build explicitly; retain the existing main / publishing source.
-      - name: Publicar en GitHub Pages
+      # El push del bot no garantiza una compilación. Evitar cancelar otra ya iniciada.
+      - name: Publicar en GitHub Pages si hace falta
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq '.status'
+        run: |
+          endpoint="repos/$GITHUB_REPOSITORY/pages/builds"
+          revision=$(git rev-parse HEAD)
+          for seconds in 3 7 12; do
+            sleep "$seconds"
+            latest=$(gh api "$endpoint/latest" --jq '[.commit,.status] | join(" ")' 2>/dev/null || true)
+            case "$latest" in
+              "$revision queued"|"$revision building"|"$revision built")
+                echo "Pages ya recibió la revisión $revision."
+                exit 0
+                ;;
+            esac
+          done
+          gh api --method POST "$endpoint" --jq '.status'
 
       - name: Verificar los datos publicados
         run: node scripts/verify-published.mjs

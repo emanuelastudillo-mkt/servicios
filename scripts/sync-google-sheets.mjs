@@ -11,10 +11,12 @@ const kindFor=title=>/auditoria|auditar/.test(key(title))?'auditoria':/dashboard
 export function parseCSV(input){
   const text=input.replace(/^\uFEFF/,'');
   if(/^\s*</.test(text))throw new Error('Google devolvió HTML en lugar de CSV. No se actualizó el catálogo.');
-  const rows=[];let row=[],cell='',quoted=false;
+  const rows=[];let row=[],cell='',quoted=false,closed=false;
   for(let i=0;i<text.length;i++){
     const c=text[i];
-    if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++;}else if(c==='"')quoted=false;else cell+=c;}
+    if(closed&&c!==','&&c!=='\n'&&c!=='\r')throw new Error('CSV inválido: texto después de las comillas de cierre.');
+    closed=false;
+    if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++;}else if(c==='"'){quoted=false;closed=true;}else cell+=c;}
     else if(c==='"'){if(cell)throw new Error('CSV inválido: comilla fuera de campo.');quoted=true;}
     else if(c===','){row.push(cell);cell='';}
     else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(value=>value.trim()))rows.push(row);row=[];cell='';}
@@ -29,7 +31,14 @@ function table(csv,required){
   const [headers,...rows]=parseCSV(csv);if(!headers)throw new Error('La pestaña está vacía.');
   const names=headers.map(key);
   for(const header of required){if(names.filter(name=>name===header).length!==1)throw new Error('Falta o está duplicada la columna: '+header);}
-  return rows.map((row,index)=>({row:index+2,values:Object.fromEntries(names.map((name,i)=>[name,row[i]??'']).filter(([name])=>name))})).filter(record=>Object.values(record.values).some(value=>clean(value)));
+  for(const header of ['id','categoria']){
+    if(names.filter(name=>name===header).length>1)throw new Error('Está duplicada la columna: '+header);
+  }
+  return rows.map((row,index)=>{
+    if(row.length!==headers.length)throw new Error('CSV incompleto o con columnas adicionales en fila '+(index+2)+'.');
+    const values=Object.fromEntries(names.map((name,i)=>[name,row[i]]).filter(([name])=>name));
+    return {row:index+2,values};
+  }).filter(record=>Object.values(record.values).some(value=>clean(value)));
 }
 
 export function parseAmount(value,{optional=false,label='Importe'}={}){
@@ -51,13 +60,15 @@ export function createDataset(servicesCsv,codesCsv,previous={},now=new Date()){
   if(!serviceRows.length)throw new Error('No hay filas de servicios. Se conserva el catálogo anterior.');
   const oldServices=[...(previous.services||[]),...(previous.inactiveServices||[])];
   const oldByName=new Map(oldServices.map(service=>[key(service.title),service]));
-  const seen=new Set(),services=[],inactiveServices=[];
+  const oldById=new Map(oldServices.map(service=>[service.id,service]));
+  const seen=new Set(),seenTitles=new Set(),services=[],inactiveServices=[];
   for(const {values:r,row} of serviceRows){
     const title=clean(r.nombre);if(!title)throw new Error('Servicios_Web fila '+row+': falta Nombre.');
     const explicitId=clean(r.id);
-    const previousService=oldByName.get(key(title));
+    const previousService=oldById.get(explicitId)||oldByName.get(key(title));
     const id=explicitId||previousService?.id||slug(title);
-    if(!id||seen.has(id))throw new Error('Servicios_Web: ID o nombre duplicado en fila '+row+'.');seen.add(id);
+    if(!id||seen.has(id)||seenTitles.has(key(title)))throw new Error('Servicios_Web: ID o nombre duplicado en fila '+row+'.');
+    seen.add(id);seenTitles.add(key(title));
     const status=key(r.estado);
     if(!['disponible','no disponible'].includes(status))throw new Error('Servicios_Web fila '+row+': Estado debe ser Disponible o No disponible.');
     const costo=parseAmount(r.costo,{label:'Costo fila '+row});
@@ -76,6 +87,7 @@ export function createDataset(servicesCsv,codesCsv,previous={},now=new Date()){
     const raw=clean(r['descuento aplicado']);
     if(!raw)throw new Error('Codigos_Web fila '+row+': falta el descuento.');
     const fixed=/\$|ARS/i.test(raw);
+    if(fixed&&raw.includes('%'))throw new Error('Codigos_Web fila '+row+': no mezclar pesos y porcentajes.');
     let amount=parseAmount(raw.replace(/%$/,''),{label:'Descuento fila '+row});
     const percentage=raw.endsWith('%')||!fixed&&amount<=100;
     if(percentage&&!raw.endsWith('%')&&amount>0&&amount<1)amount*=100;
