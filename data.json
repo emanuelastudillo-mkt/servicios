@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-05T18:47:27.016Z",
-  "checkedAt": "2026-12-14T01:55:37.423Z",
+  "updatedAt": "2026-12-15T07:40:42.238Z",
+  "checkedAt": "2026-12-15T07:40:42.238Z",
   "source": {
     "spreadsheetId": "1W57cUM6iFoMkjhzJeTsCp3AKWBc46k7Xesxh5mUihZs",
     "servicesSheet": "Servicios_Web",
@@ -10,7 +10,7 @@
     {
       "id": "auditoria-puntos-de-mejora-o-indispensables",
       "title": "Auditoria Puntos de mejora o indispensables",
-      "description": "Revisar redes, mensaje, campañas activas y resultados",
+      "description": "Reviso tus redes, tu mensaje y los resultados de tus campañas activas para identificar qué conviene corregir primero y que potenciar.",
       "category": "Meta Ads",
       "costo": 50000,
       "presupuestoMinimo": 0,
@@ -21,7 +21,7 @@
     {
       "id": "crear-campana-integral-de-meta-por-unica-vez-embudo-completo",
       "title": "Crear campaña integral de meta por unica vez, embudo completo.",
-      "description": "Configurar y segmentar contenidos para un grupo o producto, orientado a ventas",
+      "description": "Configuro una campaña de ventas en Facebook e Instagram para un producto o grupo de productos. Defino a qué públicos mostrar tus contenidos en cada etapa de la compra.",
       "category": "Meta Ads",
       "costo": 500000,
       "presupuestoMinimo": 300000,
@@ -36,7 +36,7 @@
     {
       "id": "crear-cuenta-publicitaria-y-portfolio-metodo-de-pago-y-verificacion-de-negocio-digital",
       "title": "Crear cuenta publicitaria y portfolio + metodo de pago y verificacion de negocio digital.",
-      "description": "Configurar cuenta de meta para publicidad (Plazo de 30 días, al menos 2 llamadas para sincronizar informacion importante)",
+      "description": "Configuración de la cuenta publicitaria, portfolio y método de pago, con acompañamiento en la verificación del negocio. Un plazo de 30 días y al menos dos llamadas para coordinar la información.",
       "category": "Meta Ads",
       "costo": 100000,
       "presupuestoMinimo": 50000,
@@ -49,7 +49,7 @@
     {
       "id": "campana-de-alcance",
       "title": "Campaña de Alcance",
-      "description": "Configurar y segmentar contenidos organicos para ampliar el publico.",
+      "description": "Configuración y segmentación de una campaña para darle más alcance a tus contenidos orgánicos y presentar tu marca a nuevas audiencias.",
       "category": "Meta Ads",
       "costo": 30000,
       "presupuestoMinimo": 70000,
@@ -62,7 +62,7 @@
     {
       "id": "campana-de-consultas",
       "title": "Campaña de Consultas",
-      "description": "Configurar y segmentar contenidos para un grupo o producto, orientado a ventas",
+      "description": "Configuración y segmentación de contenidos de un producto o grupo de productos, con una campaña orientada a consultas y oportunidades de venta.",
       "category": "Meta Ads",
       "costo": 30000,
       "presupuestoMinimo": 100000,
@@ -75,7 +75,7 @@
     {
       "id": "actividad-cada-48hs-con-contenidos-anteriores",
       "title": "Actividad cada 48hs con contenidos anteriores",
-      "description": "Compartir historias y reels anteriores",
+      "description": "Vuelvo a compartir contenidos que ya publicaste para mantener activas tus redes cada dos días.",
       "category": "Meta Ads",
       "costo": 30000,
       "presupuestoMinimo": 50000,
@@ -88,7 +88,7 @@
     {
       "id": "pack-de-10-contenidos-edicion-minima-para-emergencia",
       "title": "Pack de 10 contenidos (edición minima para emergencia)",
-      "description": "Subir reels con contenido de valor (grabado por el cliente), respuestas a preguntas frecuentes, datos importantes de tu sector, informacion importante para tus clientes potenciales. Edicion simple, musica de fondo, logo, solo para adaptar a la identidad de marca, subtitulos si es necesario y copy para redes.",
+      "description": "Edición simple de material grabado por vos: preguntas frecuentes, información útil o temas de tu sector. Incluye música, logo, subtítulos si hacen falta y textos para redes.",
       "category": "Meta Ads",
       "costo": 120000,
       "presupuestoMinimo": 50000,
@@ -101,7 +101,7 @@
     {
       "id": "dashboard-con-informacion-clave-de-campanas",
       "title": "Dashboard con información clave de campañas",
-      "description": "Panel de informacion general de las campañas sin necesidad de ingresar en la plataforma de meta",
+      "description": "Un panel con la información clave de tus campañas para consultar su estado general sin tener que ingresar a la plataforma de Meta.",
       "category": "Meta Ads",
       "costo": 30000,
       "presupuestoMinimo": 30000,
