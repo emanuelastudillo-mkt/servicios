@@ -259,6 +259,7 @@ function dashboard(d){
     link.download=annual?d.path+'_'+annual.year+'_vs_'+(annual.year-1)+'.csv':d.path+'_'+tableRows().map(r=>r.s).sort()[0]+'_'+rows.at(-1).e+'.csv';link.href=url;link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
   };
   el('gate').hidden=true;el('app').hidden=false;
+  if(d.sales && typeof renderSales==='function')renderSales(d.sales);
   const nav=document.querySelector('nav');nav.hidden=false;
   nav.querySelectorAll('a').forEach(t=>t.onclick=e=>{e.preventDefault();el(t.dataset.to).scrollIntoView({behavior:'smooth'})});
   render();
