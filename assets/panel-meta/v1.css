@@ -100,3 +100,17 @@ footer{margin-top:14px;border-top:1px solid var(--line);padding:19px 0 30px;flex
 @media(max-width:380px){.tools svg,.label svg{display:none}.tools select{font-size:12px}.card{padding:13px 8px}#cards{gap:7px}.secondary strong{font-size:16px}.card .label{font-size:11px}.private{padding:6px 8px}}
 
 #graph svg text{fill:#63665c;stroke:none}#graph svg{fill:#63665c}.trend .line{gap:8px}.secondary:focus-visible{outline-offset:0}@media(max-width:460px){.card .line{gap:2px}.card .label{letter-spacing:-.025em}.card .label svg{display:none}.card .spark{width:32%}}
+
+#annual{margin-top:16px}
+#annual .sub{margin-top:10px}
+#annual .scroll{margin-top:16px}
+.annual-mode .yearlabel{display:block;margin-top:10px;font-size:12px;font-weight:700;color:var(--deep)}
+.annual-mode .card strong{margin-top:2px}
+.annual-mode .yearvalue{font-size:13px;font-weight:600}
+.annual-mode .secondary{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:10px 0;gap:2px}
+.annual-mode .secondary .yearlabel{display:none}
+.annual-mode .secondary .yearvalue{background:transparent;padding:0;color:var(--dim)}
+.annual-mode #legend{gap:5px 18px}
+.annual-mode #legend span{font-size:12px}
+.annual-mode #baseline{white-space:pre-wrap}
+@media(max-width:650px){.annual-mode .yearvalue{font-size:11px;padding:4px}.annual-mode .card strong{font-size:clamp(15px,4.3vw,22px)}.annual-mode #baseline{white-space:normal}.annual-mode #legend span{font-size:11px}#annual td,#annual th{font-size:12px;padding:10px 7px}#annual td:first-child{max-width:104px;white-space:normal}#annual h2{font-size:17px}}
