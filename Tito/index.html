@@ -1,234 +1,150 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#173f33" />
-  <meta name="description" content="La Gentilezza — Distribuidora de alimentos en Lomas del Mirador. Entregas en CABA y Gran Buenos Aires." />
-  <title>La Gentilezza | Distribuidora de Alimentos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=20260817-5" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#731f1b">
+  <meta name="description" content="Catálogo de La Gentilezza. Quesos, fiambres, tapas de empanadas y más para comercios y gastronomía. Reparto en CABA y Gran Buenos Aires.">
+  <title>La Gentilezza · Distribuidora de alimentos</title>
+  <link rel="canonical" href="https://emanuelmkt.com.ar/Tito/">
+  <meta property="og:title" content="La Gentilezza · Distribuidora de alimentos">
+  <meta property="og:description" content="Conocé el catálogo y armá tu pedido. Repartimos en CABA y Gran Buenos Aires de lunes a viernes.">
+  <meta property="og:image" content="https://emanuelmkt.com.ar/Tito/assets/images/mesa.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://emanuelmkt.com.ar/Tito/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261217">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/dmsans.woff2">
+  <link rel="preload" as="image" href="assets/images/mesa.webp" media="(min-width: 701px)">
+  <link rel="preload" as="image" href="assets/images/mesa-vertical.webp" media="(max-width: 700px)">
+  <link rel="stylesheet" href="assets/styles.css?v=20261217-1">
+  <script src="assets/app.js?v=20261217-1" defer></script>
 </head>
-<body data-theme="clasica">
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="La Gentilezza - Inicio">
-        <span class="brand-mark">LG</span>
-        <span class="brand-copy">
-          <strong>La Gentilezza</strong>
-          <small>Distribuidora de Alimentos</small>
-        </span>
-      </a>
-
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">Menú</button>
-
-      <nav class="main-nav" id="main-nav">
-        <a href="#productos">Productos</a>
-        <a href="#categorias">Categorías</a>
+<body id="top" data-theme="clasica">
+  <a class="skip" href="#productos">Ir al catálogo</a>
+  <header class="masthead" id="masthead">
+    <div class="mast-inner">
+      <button type="button" class="menu-button" aria-controls="menu" aria-expanded="false">Menú</button>
+      <nav class="nav" id="menu" aria-label="Principal">
+        <a href="#productos">Catálogo</a>
         <a href="#nosotros">Nosotros</a>
         <a href="#entregas">Entregas</a>
-        <a href="#contacto">Contacto</a>
       </nav>
-
-      <label class="theme-selector" for="theme-select">
-        <span>Diseño</span>
-        <select id="theme-select" aria-label="Seleccionar diseño visual">
-          <option value="clasica">Clásica</option>
-          <option value="alternativa">Alternativa</option>
-          <option value="moderna">Moderna</option>
-        </select>
-      </label>
-
-      <button class="order-pill" type="button" data-open-order>
-        Pedido <span id="order-count">0</span>
-      </button>
+      <a href="#top" class="home" aria-label="La Gentilezza, inicio"><img src="assets/images/sello.svg" width="61" height="62" alt=""></a>
+      <div class="top-actions">
+        <a href="#entregas">Entregas</a>
+        <button type="button" class="basket" data-open-order aria-haspopup="dialog">Mi pedido <span>(<span id="order-count">0</span>)</span></button>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Distribución gastronómica · CABA + GBA</p>
-          <h1>Todo para abastecer <em>tu negocio.</em></h1>
-          <p class="hero-lead">Alimentos seleccionados, variedad de marcas y entrega coordinada desde Lomas del Mirador.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#productos">Ver productos</a>
-            <button class="btn btn-secondary" type="button" data-open-order>Armar pedido</button>
-          </div>
-          <div class="hero-notes">
-            <span>Entregas programadas</span>
-            <span>Atención directa</span>
-            <span>Catálogo multimarca</span>
-          </div>
-        </div>
-
-        <div class="hero-visual" aria-label="Selección de alimentos">
-          <div class="hero-card hero-card-main" role="img" aria-label="Variedad de alimentos distribuidos por La Gentilezza" data-site-image="hero-distribuidora-alimentos.webp"></div>
-          <div class="hero-badge">
-            <span>Base</span>
-            <strong>Lomas del Mirador</strong>
-            <small>La Matanza · Buenos Aires</small>
-          </div>
-        </div>
+    <section class="cover" aria-labelledby="brand">
+      <picture class="cover-photo">
+        <source media="(max-width: 700px)" srcset="assets/images/mesa-vertical.webp">
+        <img src="assets/images/mesa.webp" alt="" width="1840" height="856" fetchpriority="high">
+      </picture>
+      <div class="cover-type">
+        <h1 id="brand"><img src="assets/images/marca.svg" alt="La Gentilezza, distribuidora de alimentos" width="1024" height="247"></h1>
+        <p>Para comercios y gastronomía</p>
+        <a class="cover-link" href="#productos">Ver catálogo
+          <svg width="16" height="19" viewBox="0 0 16 19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 1v16M1 10l7 7 7-7"/></svg>
+        </a>
       </div>
     </section>
+    <a class="route" href="#entregas" aria-label="Entregas en CABA y Gran Buenos Aires, de lunes a viernes">
+      <span>De lunes a viernes</span>
+      <span class="truck" aria-hidden="true"></span>
+      <span>CABA y Gran Buenos Aires</span>
+    </a>
 
-    <section class="trust-strip">
-      <div class="container trust-grid">
-        <article>
-          <strong>+ variedad</strong>
-          <span>Distintas categorías en un solo pedido.</span>
-        </article>
-        <article>
-          <strong>+ simple</strong>
-          <span>Seleccioná productos y enviá tu consulta.</span>
-        </article>
-        <article>
-          <strong>+ cerca</strong>
-          <span>Entregas en CABA y Gran Buenos Aires.</span>
-        </article>
+    <section class="catalog wrap" id="productos" aria-labelledby="catalog-title">
+      <div class="catalog-heading">
+        <h2 id="catalog-title">Catálogo</h2>
+        <label class="search"><span class="sr">Buscar en el catálogo</span>
+          <input id="product-search" type="search" placeholder="Buscar un producto" autocomplete="off" maxlength="100">
+        </label>
       </div>
+      <div id="categorias" class="filters" role="group" aria-label="Categorías de productos"></div>
+      <span id="matches" class="sr" role="status"></span>
+      <div class="products" id="product-grid"></div>
+      <div class="no-results" hidden id="empty-state">
+        <p></p><button class="under" type="button" id="show-all">Ver todos los productos</button>
+      </div>
+      <noscript>Activá JavaScript para buscar productos y armar tu pedido.</noscript>
+      <p class="catalog-note">Imágenes ilustrativas. Consultá marcas, presentaciones y disponibilidad antes de confirmar tu pedido.</p>
     </section>
 
-    <section class="section" id="categorias">
-      <div class="container">
-        <div class="section-heading split-heading">
-          <div>
-            <p class="eyebrow">Categorías</p>
-            <h2>Lo que necesitás, <em>más ordenado.</em></h2>
-          </div>
-          <p>La web organiza el catálogo por rubros para encontrar rápido cada producto, sin depender de una marca propia.</p>
-        </div>
-
-        <div class="category-grid" id="category-grid"></div>
+    <section class="story" id="nosotros" aria-labelledby="about-title">
+      <div class="stockroom">
+        <img loading="lazy" src="assets/images/institucional-entregas-caba-gba.webp" width="1564" height="1006" alt="Tapas, quesos, conservas y fiambres preparados para el reparto">
       </div>
-    </section>
-
-    <section class="section section-products" id="productos">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">Catálogo</p>
-          <h2>Encontrá lo que buscás.</h2>
-        </div>
-
-        <div class="catalog-toolbar">
-          <label class="search-box">
-            <input id="product-search" type="search" placeholder="Buscar producto, categoría o marca..." autocomplete="off" />
-          </label>
-          <div class="filter-row" id="filter-row"></div>
-        </div>
-
-        <div class="product-grid" id="product-grid"></div>
-        <p class="empty-state" id="empty-state" hidden>No encontramos productos con ese filtro.</p>
-      </div>
-    </section>
-
-    <section class="section about-section" id="nosotros">
-      <div class="container about-grid">
-        <div class="about-card">
-          <p class="eyebrow">La Gentilezza</p>
-          <h2>Distribución con <em>atención cercana.</em></h2>
-          <p>Una propuesta pensada para comercios, gastronomía y clientes que necesitan resolver diferentes categorías de alimentos desde un mismo proveedor.</p>
-          <p>El catálogo puede crecer con nuevas marcas, presentaciones y rubros sin modificar la estructura del sitio.</p>
-          <div class="about-photo" role="img" aria-label="Productos preparados para distribución y entrega" data-site-image="institucional-entregas-caba-gba.webp"></div>
-        </div>
-        <div class="about-points">
-          <div><span>01</span><strong>Catálogo multimarca</strong><p>No atamos la identidad del sitio a productos propios.</p></div>
-          <div><span>02</span><strong>Pedido simple</strong><p>El cliente arma una lista y luego confirma disponibilidad y entrega.</p></div>
-          <div><span>03</span><strong>Escalable</strong><p>Preparado para integrar stock, precios y fotos dinámicas más adelante.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section delivery-section" id="entregas">
-      <div class="container delivery-grid">
-        <div>
-          <p class="eyebrow eyebrow-light">Zona de distribución</p>
-          <h2>Llegamos a <em>tu negocio.</em></h2>
-          <p>Coordinamos entregas desde nuestra base en <strong>Colón 4100, Lomas del Mirador</strong>, hacia distintos puntos de CABA y Gran Buenos Aires.</p>
-          <a class="btn btn-light" href="#contacto">Consultar mi zona</a>
-        </div>
-        <div class="delivery-map google-map-card">
-          <iframe
-            title="Ubicación de La Gentilezza — Colón 4100, Lomas del Mirador"
-            src="https://www.google.com/maps?q=-34.672203,-58.52224&z=16&output=embed"
-            width="100%"
-            height="100%"
-            style="border:0"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"></iframe>
-          <div class="map-address-card">
-            <span>Base de distribución</span>
-            <strong>Colón 4100</strong>
-            <small>Lomas del Mirador · La Matanza · Buenos Aires</small>
-            <a href="https://google.com/maps/place/34%C2%B040'19.9%22S+58%C2%B031'20.1%22W/@-34.6710469,-58.5246007,16z/data=!4m4!3m3!8m2!3d-34.672203!4d-58.52224?entry=ttu&g_ep=EgoyMDI2MDgxMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+      <div class="about">
+        <span class="olive" aria-hidden="true"></span>
+        <p class="eyeline">La distribuidora</p>
+        <h2 id="about-title">Desde Lomas<br>del Mirador</h2>
+        <p>En La Gentilezza abastecemos a comercios y cocinas de CABA y Gran Buenos Aires. En un mismo pedido podés sumar desde las tapas para la tanda de empanadas hasta la muzzarella y las aceitunas para la pizza.</p>
+        <div class="delivery" id="entregas">
+          <h3>Repartos de lunes a viernes</h3>
+          <p>Coordinamos el día de entrega según tu zona y la disponibilidad de los productos.</p>
+          <address>Colón 4100, Lomas del Mirador, La Matanza</address>
+          <div class="location">
+            <button class="under" type="button" id="toggle-map" aria-expanded="false" aria-controls="map">Ver mapa</button>
+            <a class="under" href="https://www.google.com/maps/search/?api=1&amp;query=-34.672203%2C-58.52224" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
           </div>
         </div>
       </div>
     </section>
+    <div id="map" hidden></div>
 
-    <section class="section contact-section" id="contacto">
-      <div class="container contact-card">
-        <div>
-          <p class="eyebrow">Contacto</p>
-          <h2>¿Necesitás abastecerte?</h2>
-          <p>Armá una lista desde el catálogo y después coordinamos disponibilidad, cantidades y entrega.</p>
-        </div>
-        <button class="btn btn-primary" type="button" data-open-order>Ver mi pedido</button>
+    <section class="closing" id="contacto" aria-labelledby="order-title">
+      <div class="wrap">
+        <h2 id="order-title">Tu pedido</h2>
+        <p>Elegí los productos, ajustá las cantidades y copiá la lista para compartirla.</p>
+        <button type="button" class="solid" data-open-order aria-haspopup="dialog">Ver mi pedido</button>
       </div>
+      <div class="city" aria-hidden="true"></div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <a class="brand footer-brand" href="#top">
-          <span class="brand-mark">LG</span>
-          <span class="brand-copy"><strong>La Gentilezza</strong><small>Distribuidora de Alimentos</small></span>
-        </a>
-        <p>Colón 4100 · Lomas del Mirador · La Matanza · Buenos Aires</p>
-      </div>
-      <div>
-        <strong>Productos</strong>
-        <a href="#productos">Tapas</a>
-        <a href="#productos">Prepizzas</a>
-        <a href="#productos">Quesos</a>
-        <a href="#productos">Fiambres</a>
-      </div>
-      <div>
-        <strong>Distribución</strong>
-        <span>CABA</span>
-        <span>Gran Buenos Aires</span>
-        <span>Entrega coordinada</span>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <span>© <span id="year"></span> La Gentilezza</span>
-      <span>Distribuidora de Alimentos</span>
+  <footer>
+    <div class="wrap foot">
+      <a href="#top" class="foot-logo"><img src="assets/images/marca.svg" alt="La Gentilezza, inicio" width="212" height="51"></a>
+      <span>© <span id="year"></span> La Gentilezza · Sitio de muestra</span>
+      <label class="palette">Diseño
+        <select id="theme-select" aria-label="Elegir diseño">
+          <option value="clasica">Clásica · Borgoña</option>
+          <option value="alternativa">Alternativa · Olivo</option>
+          <option value="moderna">Moderna · Tinta</option>
+        </select>
+      </label>
     </div>
   </footer>
 
-  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
-  <aside class="order-drawer" id="order-drawer" aria-hidden="true" aria-label="Pedido">
-    <div class="drawer-header">
-      <div>
-        <p class="eyebrow">Tu selección</p>
-        <h3>Armar pedido</h3>
+  <dialog id="order-drawer" aria-labelledby="drawer-title">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h2 id="drawer-title">Mi pedido</h2>
+        <button type="button" class="under" id="close-order" autofocus>Cerrar</button>
       </div>
-      <button class="drawer-close-btn" type="button" id="close-order" aria-label="Cerrar pedido">Cerrar</button>
+      <div class="order-items" id="order-items"></div>
+      <div class="drawer-foot">
+        <p id="demo-note">Esta es una muestra. La lista se copia en tu dispositivo. No se envía ni se reserva mercadería.</p>
+        <div id="copy-fallback" hidden>
+          <label for="plain-order">Seleccioná y copiá tu lista</label>
+          <textarea id="plain-order" rows="4" readonly></textarea>
+        </div>
+        <button type="button" class="solid" id="copy-order">Copiar pedido</button>
+        <a href="#productos" class="under" id="resume">Seguir eligiendo</a>
+        <button type="button" class="under" id="clear-order">Vaciar pedido</button>
+        <div id="confirm-clear" hidden>
+          <p>¿Querés quitar todos los productos?</p>
+          <button type="button" class="under" id="cancel-clear">Cancelar</button>
+          <button type="button" class="under" id="yes-clear">Sí, vaciar</button>
+        </div>
+        <p id="copy-status" role="status"></p>
+      </div>
     </div>
-    <div class="drawer-content" id="order-items"></div>
-    <div class="drawer-footer">
-      <p class="drawer-help">La selección no confirma stock ni precio. El pedido se valida al contactar a la distribuidora.</p>
-      <button class="btn btn-primary btn-full" type="button" id="send-order">Enviar consulta</button>
-      <button class="text-btn" type="button" id="clear-order">Vaciar pedido</button>
-    </div>
-  </aside>
-
-  <script src="assets/app.js?v=20260817-5"></script>
+  </dialog>
+  <span class="sr" id="announcer" role="status"></span>
 </body>
 </html>
