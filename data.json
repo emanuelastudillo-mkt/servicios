@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18T16:15:10.827Z",
-  "checkedAt": "2026-12-18T16:15:10.827Z",
+  "updatedAt": "2026-12-19T15:28:45.368Z",
+  "checkedAt": "2026-12-19T15:28:45.368Z",
   "source": {
     "spreadsheetId": "1W57cUM6iFoMkjhzJeTsCp3AKWBc46k7Xesxh5mUihZs",
     "servicesSheet": "Servicios_Web",
@@ -12,7 +12,7 @@
       "title": "Auditoria Puntos de mejora o indispensables",
       "description": "Reviso tus redes, tu mensaje y los resultados de tus campañas activas para identificar qué conviene corregir primero y que potenciar.",
       "category": "Meta Ads",
-      "costo": 52000,
+      "costo": 53000,
       "presupuestoMinimo": 0,
       "presupuestoMaximo": 0,
       "details": [],
@@ -23,9 +23,9 @@
       "title": "Crear campaña integral de meta por unica vez, embudo completo.",
       "description": "Configuro una campaña de ventas en Facebook e Instagram para un producto o grupo de productos. Defino a qué públicos mostrar tus contenidos en cada etapa de la compra.",
       "category": "Meta Ads",
-      "costo": 504000,
-      "presupuestoMinimo": 328000,
-      "presupuestoMaximo": 2000000,
+      "costo": 505000,
+      "presupuestoMinimo": 330000,
+      "presupuestoMaximo": 2007000,
       "details": [
         "Requisitos: Plataforma de meta ads configurada con metodo de pago // Tener una campaña activa // Tener contenidos aptos de productos o servicios"
       ],
@@ -38,8 +38,8 @@
       "title": "Crear cuenta publicitaria y portfolio + metodo de pago y verificacion de negocio digital.",
       "description": "Configuración de la cuenta publicitaria, portfolio y método de pago, con acompañamiento en la verificación del negocio. Un plazo de 30 días y al menos dos llamadas para coordinar la información.",
       "category": "Meta Ads",
-      "costo": 104000,
-      "presupuestoMinimo": 52000,
+      "costo": 105000,
+      "presupuestoMinimo": 53000,
       "presupuestoMaximo": 0,
       "details": [
         "Requisitos: Tener cuenta de facebook e instagram"
@@ -53,7 +53,7 @@
       "category": "Meta Ads",
       "costo": 35000,
       "presupuestoMinimo": 72000,
-      "presupuestoMaximo": 328000,
+      "presupuestoMaximo": 330000,
       "details": [
         "Requisitos: Plataforma de meta ads configurada con metodo de pago // Tener una campaña activa // Tener contenidos aptos para clientes potenciales"
       ],
@@ -65,8 +65,8 @@
       "description": "Configuración y segmentación de contenidos de un producto o grupo de productos, con una campaña orientada a consultas y oportunidades de venta.",
       "category": "Meta Ads",
       "costo": 35000,
-      "presupuestoMinimo": 104000,
-      "presupuestoMaximo": 1007000,
+      "presupuestoMinimo": 105000,
+      "presupuestoMaximo": 1010000,
       "details": [
         "Requisitos: Plataforma de meta ads configurada con metodo de pago // Tener una campaña activa // Tener contenidos aptos de productos o servicios"
       ],
@@ -78,7 +78,7 @@
       "description": "Vuelvo a compartir contenidos que ya publicaste para mantener activas tus redes cada dos días.",
       "category": "Meta Ads",
       "costo": 35000,
-      "presupuestoMinimo": 52000,
+      "presupuestoMinimo": 53000,
       "presupuestoMaximo": 0,
       "details": [
         "Requisitos: Tener una campaña activa"
@@ -90,8 +90,8 @@
       "title": "Pack de 10 contenidos (edición minima para emergencia)",
       "description": "Edición simple de material grabado por vos: preguntas frecuentes, información útil o temas de tu sector. Incluye música, logo, subtítulos si hacen falta y textos para redes.",
       "category": "Meta Ads",
-      "costo": 127000,
-      "presupuestoMinimo": 52000,
+      "costo": 128000,
+      "presupuestoMinimo": 53000,
       "presupuestoMaximo": 0,
       "details": [
         "Requisitos: Plataforma de meta ads configurada con metodo de pago // Tener una campaña activa // Tener contenidos aptos de productos o servicios"
