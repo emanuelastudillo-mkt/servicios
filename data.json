@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-19T15:28:45.368Z",
-  "checkedAt": "2026-12-20T15:41:33.334Z",
+  "updatedAt": "2026-12-21T19:49:20.703Z",
+  "checkedAt": "2026-12-21T19:49:20.703Z",
   "source": {
     "spreadsheetId": "1W57cUM6iFoMkjhzJeTsCp3AKWBc46k7Xesxh5mUihZs",
     "servicesSheet": "Servicios_Web",
@@ -24,8 +24,8 @@
       "description": "Configuro una campaña de ventas en Facebook e Instagram para un producto o grupo de productos. Defino a qué públicos mostrar tus contenidos en cada etapa de la compra.",
       "category": "Meta Ads",
       "costo": 505000,
-      "presupuestoMinimo": 330000,
-      "presupuestoMaximo": 2007000,
+      "presupuestoMinimo": 329000,
+      "presupuestoMaximo": 2006000,
       "details": [
         "Requisitos: Plataforma de meta ads configurada con metodo de pago // Tener una campaña activa // Tener contenidos aptos de productos o servicios"
       ],
@@ -53,7 +53,7 @@
       "category": "Meta Ads",
       "costo": 35000,
       "presupuestoMinimo": 72000,
-      "presupuestoMaximo": 330000,
+      "presupuestoMaximo": 329000,
       "details": [
         "Requisitos: Plataforma de meta ads configurada con metodo de pago // Tener una campaña activa // Tener contenidos aptos para clientes potenciales"
       ],
@@ -90,7 +90,7 @@
       "title": "Pack de 10 contenidos (edición minima para emergencia)",
       "description": "Edición simple de material grabado por vos: preguntas frecuentes, información útil o temas de tu sector. Incluye música, logo, subtítulos si hacen falta y textos para redes.",
       "category": "Meta Ads",
-      "costo": 128000,
+      "costo": 127000,
       "presupuestoMinimo": 53000,
       "presupuestoMaximo": 0,
       "details": [
