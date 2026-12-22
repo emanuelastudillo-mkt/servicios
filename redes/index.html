@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Contenido para redes · Demo | Emanuel Astudillo</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./redes.css">
+  <script src="./redes.js" defer></script>
+</head>
+<body>
+  <a href="#principal" class="skip">Saltar al contenido</a>
+  <header>
+    <div class="wrap bar">
+      <div class="identity">
+        <div class="brand" aria-label="Emanuel Astudillo"><b aria-hidden="true">e<span>.</span></b><span>Emanuel<br><strong>Astudillo</strong></span></div>
+        <span class="demo">Demo</span>
+      </div>
+      <nav aria-label="Controles de la demo">
+        <button class="guide-link" data-action="guide" aria-label="Cómo funciona"><i data-icon="help"></i><span>Cómo funciona</span></button>
+        <div class="switch" role="group" aria-label="Vista de la demo">
+          <button data-action="client" aria-pressed="true"><i data-icon="user"></i>Cliente</button>
+          <button data-action="team" aria-pressed="false"><i data-icon="team"></i>Equipo</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main id="principal" class="wrap">
+    <noscript>Activá JavaScript para probar las solicitudes en este navegador.</noscript>
+    <div class="heading">
+      <div>
+        <h1><span id="title">Contenido para redes</span><svg aria-hidden="true" viewBox="0 0 44 45"><path d="m5 19 4-14m8 20 15-15m-9 29 16-4"/></svg></h1>
+        <p id="intro">Demo interactiva. Tus pedidos se guardan solo en este navegador.</p>
+      </div>
+      <button type="button" class="text reset" data-action="reset" aria-label="Reiniciar demo" title="Reiniciar demo"><i data-icon="reset"></i><span>Reiniciar demo</span></button>
+    </div>
+    <p id="storage-warning" role="alert" hidden></p>
+    <div class="top">
+      <section class="card compose" id="customer">
+        <form id="new-request">
+          <div class="row">
+            <h2>Nueva solicitud</h2>
+            <fieldset class="formats">
+              <legend class="sr">Formato del contenido</legend>
+              <label><input type="radio" name="format" value="Posteo" checked><span><i data-icon="post"></i>Posteo</span></label>
+              <label><input type="radio" name="format" value="Carrusel"><span><i data-icon="carousel"></i>Carrusel</span></label>
+              <label><input type="radio" name="format" value="Historia"><span><i data-icon="story"></i>Historia</span></label>
+            </fieldset>
+          </div>
+          <div class="writing">
+            <label for="brief" class="sr">Mensaje de la solicitud</label>
+            <textarea id="brief" placeholder="Contanos qué querés comunicar, a quién y qué datos tenemos que incluir…" maxlength="1500" required aria-describedby="new-error"></textarea>
+            <span id="length">0 / 1500</span>
+          </div>
+          <div id="new-files" class="files"></div>
+          <p id="new-error" class="error" role="alert" hidden></p>
+          <div class="row submit-row">
+            <input type="file" id="new-input" multiple accept="image/jpeg,image/png,image/webp,application/pdf" hidden>
+            <button class="text" data-action="attach" data-target="new-input" type="button"><i data-icon="clip"></i>Adjuntar archivos</button>
+            <button class="primary" id="send" type="submit" disabled>Enviar solicitud<i data-icon="send"></i></button>
+          </div>
+        </form>
+      </section>
+      <section class="card workspace" id="studio" hidden>
+        <div class="row"><h2>Cola de entregas</h2><i data-icon="team"></i></div>
+        <div id="queue"></div>
+        <p>Elegí una solicitud para ver el mensaje, leer los cambios pedidos y simular la entrega.</p>
+      </section>
+      <section class="credits" aria-labelledby="credit-title">
+        <div class="tickets" aria-hidden="true">
+          <svg viewBox="0 0 196 180" fill="none">
+            <defs>
+              <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#fff" opacity=".18"/></pattern>
+              <path id="ticket" d="M9 0h106q9 0 9 9v61q0 9-9 9H9q-9 0-9-9V49c12 0 12-19 0-19V9q0-9 9-9Z"/>
+            </defs>
+            <rect width="196" height="180" fill="url(#dots)"/>
+            <g transform="translate(56 41) rotate(12 62 40)" stroke="#f3eddd" stroke-width="1.6">
+              <use href="#ticket" fill="#262922"/><path d="M90 2v76" stroke-dasharray="4 4"/><path d="M100 12v54m4-54v54m6-54v54m4-54v54"/>
+            </g>
+            <g transform="translate(34 61) rotate(-18 62 40)">
+              <use href="#ticket" fill="#fe7949" stroke="#262922" stroke-width="3"/>
+              <path d="M85 3v73" stroke="#292b22" stroke-width="1.8" stroke-dasharray="4 4"/>
+              <path d="M47 14v51M22 40h50M29 22l36 36M29 58l36-36" stroke="#282b23" stroke-width="8.5"/>
+              <path d="M96 14v51m7-51v51m5-51v51m5-51v51" stroke="#282b23" stroke-width="2"/>
+              <path d="M100 14v51m11-51v51" stroke="#282b23"/>
+            </g>
+            <path d="M32 17q0 14-14 14 14 0 14 14 0-14 14-14-14 0-14-14" fill="#fffcf1"/>
+            <path d="M155 128q0 9-9 9 9 0 9 9 0-9 9-9-9 0-9-9" fill="#fc7745"/>
+          </svg>
+        </div>
+        <h2 id="credit-title">Créditos disponibles</h2>
+        <div class="balance"><strong id="available">–</strong><span id="total"></span></div>
+        <div class="meter" id="meter" aria-hidden="true"></div>
+        <div class="legend" id="legend"></div>
+        <button class="rules" data-action="guide"><i data-icon="info"></i><span>1 crédito por solicitud · 2 revisiones incluidas</span></button>
+      </section>
+    </div>
+    <section class="requests" aria-labelledby="list-title">
+      <div class="row toolbar">
+        <h2><span id="list-title">Mis solicitudes</span> <span id="count"></span></h2>
+        <div class="filters" role="group" aria-label="Filtrar por estado">
+          <button data-filter="Todas" aria-pressed="true">Todas</button>
+          <button data-filter="Pendiente" aria-pressed="false">Pendientes</button>
+          <button data-filter="Lista" aria-pressed="false">Listas</button>
+          <button data-filter="En revisión" aria-pressed="false">En revisión</button>
+        </div>
+      </div>
+      <div id="list" class="card"></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>Emanuel Astudillo</span><button data-action="guide">Ayuda con la demo <i data-icon="help"></i></button></footer>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="modal-bar"><span id="panel-context"></span><button class="round" data-action="close" aria-label="Cerrar" autofocus><i data-icon="x"></i></button></div>
+    <div id="content"></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
