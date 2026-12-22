@@ -131,6 +131,37 @@ h1 {font-size:clamp(36px,3.25vw,52px);font-weight:800;letter-spacing:-.055em}
 }
 .add-note {width:100%;margin-top:15px;border:1px dashed #c7c8bd;color:#606359;background:#faf9f58c;font-weight:500}
 .add-note:hover {background:var(--white);color:var(--ink);border-color:#898d7f}
+.lane-label {flex:1}
+.column-name {
+  flex:1;padding:5px 6px;margin:-5px -4px;min-width:0;width:0;
+  background:transparent;border:1px solid transparent;border-radius:7px;
+  font:800 clamp(17px,1.38vw,22px)/1.25 var(--head);letter-spacing:-.035em;text-overflow:ellipsis;
+}
+.column-name::placeholder {font-size:clamp(14px,1.14vw,17px);font-weight:600;color:#676a61;letter-spacing:-.022em;opacity:1}
+.column-name:hover,.column-name:focus {background:var(--white);border-color:#c2c4bb}
+.column-name:focus {outline:2px solid var(--symbol);outline-offset:1px}
+.first-note {
+  position:relative;isolation:isolate;margin-top:0;min-height:clamp(132px,11vw,172px);
+  color:var(--text);font-weight:600;font-size:15px;border:none;background:none;
+  filter:drop-shadow(0 1px 1px #3029151a) drop-shadow(0 4px 4px #3e332309);
+}
+.first-note::before {
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:9px;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--note) 75%,white),var(--shade));
+}
+.first-note::after {
+  content:"";position:absolute;right:0;bottom:0;width:22px;height:22px;border-top-left-radius:6px;
+  background:linear-gradient(135deg,var(--fold) 45%,transparent 51%);
+}
+.first-note:hover,.drop-end .first-note {color:var(--ink);background:none}
+.first-note:hover::before,.drop-end .first-note::before {background:var(--shade)}
+.first-note svg {font-size:19px}
+@media(max-width:650px) {
+  .column-name::placeholder {font-size:17px}
+  .first-note {min-height:100px}
+  .lane:has(.first-note) .lane-head {margin-bottom:10px}
+}
 .dragging {opacity:.35}
 .drop-before::before,.drop-after::before {box-shadow:inset 0 3px var(--ink)}
 .drop-after::before {box-shadow:inset 0 -3px var(--ink)}
@@ -254,7 +285,7 @@ fieldset {padding:0;border:none;min-width:0}
   .note:first-of-type {padding-top:21px}
   .stack {gap:14px}
   .example {margin-top:12px}
-  .add-note {min-height:39px;margin-top:12px}
+  .add-note:not(.first-note) {min-height:39px;margin-top:12px}
 }
 @media(max-width:760px) {
   :root {--pad:21px}

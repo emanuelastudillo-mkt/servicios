@@ -38,7 +38,8 @@ const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24">${paths[name] 
 const colors = {blue:"Azul", yellow:"Amarillo", orange:"Naranja", red:"Rojo", green:"Verde", purple:"Violeta", pink:"Rosa", white:"Blanco"};
 const symbols = {dot:"Punto", snow:"Copo de nieve", sun:"Sol", flame:"Fuego", bolt:"Rayo", eye:"Ojo", heart:"Corazón", target:"Objetivo", star:"Estrella", bubble:"Conversación", checkCircle:"Listo"};
 
-function examples() {
+// Solo para reconocer las muestras de la versión anterior al importar los datos locales.
+function previousSamples() {
   const note = (title,text,example="") => ({title,text,example,color:"auto"});
   const column = (name,color,symbol,...notes) => ({name,color,symbol,notes});
   return { active:0, boards:[
@@ -83,8 +84,17 @@ function examples() {
   ]};
 }
 
-const KEY = "emanuel.note.boards.v1";
+const KEY = "emanuel.note.boards.v2";
 const blankCosts = () => ({investment:"",leads:"",sales:""});
+const blankColumn = color => ({name:"",color,symbol:"dot",notes:[]});
+const blankBoard = (name,showCost=false,palette=["blue","yellow","orange","red"]) => ({
+  name,description:"",showCost,costs:blankCosts(),columns:palette.map(blankColumn)
+});
+const initialState = () => ({active:0,boards:[
+  blankBoard("Calidad de leads",true),
+  blankBoard("Contenido y público objetivo",false,["purple","blue","orange","green"])
+]});
+const columnLabel = (col,index) => col.name || `Columna ${index+1}`;
 const board = () => state.boards[state.active];
 const modal = $("#modal"), content = $("#content"), popup = $("#popup"), canvas = $("#canvas");
 let state, lastSave, blocked = false, presenting = false, menuAnchor, toastTimer, dragging;
@@ -104,18 +114,45 @@ function warning(text) {
   $("#warning").hidden = !text;
   $("#saved").hidden = !!text;
 }
+function importPrevious(raw) {
+  const data = JSON.parse(raw);
+  if (!validData(data)) throw new Error("Datos incompatibles");
+  for (const sample of previousSamples().boards) {
+    const b = data.boards.find(x => x.description === sample.description)
+      || data.boards.find(x => x.name === sample.name);
+    if (!b) continue;
+    if (b.description === sample.description) b.description = "";
+    if (Object.keys(sample.costs).every(k => b.costs[k] === sample.costs[k])) b.costs = blankCosts();
+    const defaults = sample.columns.flatMap(c => c.notes);
+    for (const c of b.columns) {
+      const original = sample.columns.find(x => x.name === c.name);
+      if (original) {
+        c.name = "";
+        if (c.symbol === original.symbol) c.symbol = "dot";
+      }
+      c.notes = c.notes.filter(n => !defaults.some(d =>
+        n.title === d.title && n.text === d.text && n.example === d.example && n.color === d.color));
+    }
+  }
+  return data;
+}
 function load() {
-  state = examples();
+  state = initialState();
   try {
     lastSave = localStorage.getItem(KEY);
     if (lastSave !== null) {
       const loaded = JSON.parse(lastSave);
       if (!validData(loaded)) throw new Error("Datos incompatibles");
       state = loaded;
-    } else save();
+    } else {
+      // No se toca la copia anterior y la importación se hace solo una vez.
+      const previous = localStorage.getItem("emanuel.note.boards.v1");
+      if (previous !== null) state = importPrevious(previous);
+      save();
+    }
   } catch {
     blocked = true;
-    warning("No se pudieron abrir los datos de este navegador. Los ejemplos están en modo temporal. Los cambios no se guardarán.");
+    warning("No se pudieron abrir los datos de este navegador. Las pizarras están en modo temporal. Los cambios no se guardarán.");
   }
 }
 function save() {
@@ -160,28 +197,29 @@ function render() {
   canvas.classList.toggle("paired", b.columns.every(c => c.notes.length === 2 &&
     c.notes.every(n => n.title.length+n.text.length+n.example.length < 250)));
   canvas.innerHTML = b.columns.map((c,ci) => `
-    <section class="lane ${c.color}" data-col="${ci}" aria-labelledby="lane${ci}">
+    <section class="lane ${c.color}" data-col="${ci}" aria-label="${escapeText(columnLabel(c,ci))}">
       <div class="lane-head">
-        <div class="lane-label">${icon(c.symbol)}<h2 id="lane${ci}">${escapeText(c.name)}</h2><span class="count">${c.notes.length}</span></div>
-        <button class="icon-btn edit" data-action="columnMenu" aria-expanded="false" aria-controls="popup" aria-label="Opciones de ${escapeText(c.name)}">${icon("more")}</button>
+        <div class="lane-label">${icon(c.symbol)}${presenting
+          ? `<h2>${escapeText(c.name)}</h2>`
+          : `<input class="column-name" aria-label="Título de la columna ${ci+1}" placeholder="Título de columna" maxlength="55" autocomplete="off" value="${escapeText(c.name)}">`}
+          ${c.notes.length ? `<span class="count">${c.notes.length}</span>` : ""}</div>
+        <button class="icon-btn edit" data-action="columnMenu" aria-expanded="false" aria-controls="popup" aria-label="Opciones de ${escapeText(columnLabel(c,ci))}">${icon("more")}</button>
       </div>
       <div class="stack">${c.notes.map((n,ni) => `
         <button class="note ${colorOf(n,c)}" data-action="note" data-note="${ni}" draggable="${!presenting}">
           <span class="tape" aria-hidden="true"></span>${noteBody(n)}<span class="note-edit edit" aria-hidden="true">${icon("pencil")}</span>
         </button>`).join("")}
       </div>
-      <button class="add-note edit" data-action="addNote" aria-label="Agregar nota en ${escapeText(c.name)}">${icon("plus")}Agregar nota</button>
+      <button class="add-note edit${c.notes.length ? "" : " first-note"}" data-action="addNote" aria-label="Agregar nota en ${escapeText(columnLabel(c,ci))}">${icon("plus")}Agregar nota</button>
     </section>`).join("");
   if (!b.columns.length) canvas.innerHTML = `<div class="empty">${icon("board")}<h2>Tu pizarra está en blanco</h2>
       <button class="btn primary edit" data-action="addColumn">${icon("plus")}Crear primera columna</button></div>`;
   $("#cost").hidden = !b.showCost;
-  if (b.showCost) {
-    for (const [field,value] of Object.entries(b.costs)) {
-      const input = document.getElementById(field);
-      input.value = field === "investment" ? formattedAmount(value) : value;
-    }
-    calculate();
+  for (const field of ["investment","leads","sales"]) {
+    const value = b.costs[field];
+    document.getElementById(field).value = field === "investment" ? formattedAmount(value) : value;
   }
+  calculate();
 }
 function commit(message,focus) {
   save();
@@ -189,6 +227,26 @@ function commit(message,focus) {
   if (focus) $(focus)?.focus();
   if (message) toast(message);
 }
+
+// Al escribir, guardar sin reconstruir la pizarra ni mover el cursor.
+canvas.addEventListener("input",event => {
+  if (!event.target.matches(".column-name")) return;
+  const lane = event.target.closest(".lane");
+  const index = Number(lane.dataset.col);
+  const col = board().columns[index];
+  col.name = event.target.value.trim();
+  const label = columnLabel(col,index);
+  lane.setAttribute("aria-label",label);
+  $(".lane-head button",lane).setAttribute("aria-label","Opciones de "+label);
+  $(".add-note",lane).setAttribute("aria-label","Agregar nota en "+label);
+  save();
+});
+canvas.addEventListener("keydown",event => {
+  if (event.target.matches(".column-name") && event.key === "Enter" && !event.isComposing) event.target.blur();
+});
+canvas.addEventListener("focusout",event => {
+  if (event.target.matches(".column-name")) event.target.value = event.target.value.trim();
+});
 
 // Los importes admiten coma decimal y el punto de miles habitual en Argentina.
 const amountFormatter = new Intl.NumberFormat("es-AR",{maximumFractionDigits:2});
@@ -224,7 +282,7 @@ function calculate() {
   $("#cac").textContent = inconsistent ? "—" : average(customers);
   const error = badMoney ? "Ingresá un monto positivo o cero, con hasta dos decimales." :
     badLeads || badSales ? "Ingresá cantidades enteras iguales o mayores que cero." :
-    inconsistent ? "En este ejemplo las ventas a clientes nuevos no pueden superar los leads." :
+    inconsistent ? "Las ventas a clientes nuevos no pueden superar los leads." :
     contacts === 0 || customers === 0 ? "El promedio se muestra cuando hay al menos un lead o una venta, según corresponda." : "";
   $("#calcError").textContent = error;
   $("#calcError").hidden = !error;
@@ -372,7 +430,7 @@ function confirmDelete(kind,question,remove) {
 
 function editBoard(mode) {
   const create = mode !== "editBoard", copy = mode === "duplicate";
-  const source = copy ? structuredClone(board()) : create ? {name:"",description:"",columns:[],showCost:false,costs:blankCosts()} : board();
+  const source = copy ? structuredClone(board()) : create ? blankBoard("") : board();
   const title = copy ? "Duplicar pizarra" : create ? "Nueva pizarra" : "Editar pizarra";
   form(title,
     field("name","Nombre",copy ? ("Copia de "+source.name).slice(0,90) : source.name,90,{placeholder:"Nombre de la pizarra"})+
@@ -382,16 +440,16 @@ function editBoard(mode) {
       source.description = data.description;
       if (create) state.active = state.boards.push(source)-1;
       modal.close();
-      commit(create ? "Pizarra creada." : "",create && !source.columns.length ? ".empty button" : null);
+      commit(create ? "Pizarra creada." : "",create && !copy ? ".column-name" : null);
       window.scrollTo(0,0);
     });
 }
 function editColumn(index) {
   const columns = board().columns;
   const create = index === undefined;
-  const col = create ? {name:"",color:Object.keys(colors)[columns.length%8],symbol:"dot",notes:[]} : columns[index];
+  const col = create ? blankColumn(Object.keys(colors)[columns.length%8]) : columns[index];
   form(create ? "Nueva columna" : "Editar columna",
-    field("name","Nombre",col.name,55,{placeholder:"Nombre de la columna"})+
+    field("name","Nombre",col.name,55,{optional:true,placeholder:"Nombre de la columna"})+
     swatches(col.color)+select("symbol","Ícono",symbols,col.symbol),
     create ? "Crear columna" : "Guardar",data => {
       Object.assign(col,data);
@@ -405,7 +463,7 @@ function editNote(ci,ni) {
   const col = cols[ci], create = ni === undefined;
   const n = create ? {title:"",text:"",example:"",color:"auto"} : col.notes[ni];
   if (presenting) {
-    showDialog(`<div class="preview ${colorOf(n,col)}">${dialogHeading(col.name)}${noteBody(n)}</div>`,true);
+    showDialog(`<div class="preview ${colorOf(n,col)}">${dialogHeading(columnLabel(col,ci))}${noteBody(n)}</div>`,true);
     return;
   }
   function locations(target) {
@@ -417,7 +475,7 @@ function editNote(ci,ni) {
     field("text","Texto",n.text,3000,{optional:true,rows:4,placeholder:"Escribí tu nota…"})+
     field("example","Ejemplo",n.example,240,{optional:true,placeholder:"Una frase o consulta típica"})+
     swatches(n.color,true)+
-    `<div class="row">${select("col","Columna",cols.map(c=>c.name),ci)}${locations(ci)}</div>`,
+    `<div class="row">${select("col","Columna",cols.map(columnLabel),ci)}${locations(ci)}</div>`,
     create ? "Agregar nota" : "Guardar",data => {
       const {title,text,example,color} = data;
       if (!title && !text && !example) {
@@ -482,7 +540,7 @@ document.addEventListener("click",event => {
     case "deleteBoard":
       confirmDelete("pizarra",`¿Querés eliminar “${b.name}” con todas sus columnas y notas?`,()=>{
         state.boards.splice(state.active,1);
-        if (!state.boards.length) state.boards.push({name:"Mi pizarra",description:"",columns:[],showCost:false,costs:blankCosts()});
+        if (!state.boards.length) state.boards.push(blankBoard("Mi pizarra"));
         state.active = Math.min(state.active,state.boards.length-1);
       });
       break;
@@ -494,7 +552,7 @@ document.addEventListener("click",event => {
     case "addColumn": editColumn(); break;
     case "editColumn": editColumn(index); break;
     case "deleteColumn":
-      confirmDelete("columna",`¿Querés eliminar “${b.columns[index].name}” y todas sus notas?`,()=>b.columns.splice(index,1));
+      confirmDelete("columna",`¿Querés eliminar “${columnLabel(b.columns[index],index)}” y todas sus notas?`,()=>b.columns.splice(index,1));
       break;
     case "back": case "forward": {
       const target = index+(action==="back" ? -1 : 1);
@@ -509,7 +567,7 @@ document.addEventListener("click",event => {
     case "present": present(!presenting); break;
     case "info":
       showDialog(dialogHeading("Cómo leer los costos")+`<div class="explain">
-        <p>Usá la inversión y los resultados de la misma campaña y del mismo período. En este ejemplo, cada venta corresponde a un cliente nuevo.</p>
+        <p>Usá la inversión y los resultados de la misma campaña y del mismo período. Contá solo una venta por cada cliente nuevo.</p>
         <p><strong>Costo por lead</strong>Dividí la inversión por la cantidad de contactos que generó la campaña.</p>
         <p><strong>Costo por cliente</strong>Dividí la inversión por las ventas a clientes nuevos. Si solo incluís la pauta, obtenés el costo publicitario por cliente.</p>
         <p>Los importes están expresados en pesos argentinos. Si el divisor es cero, el promedio queda sin calcular.</p>
@@ -572,7 +630,7 @@ canvas.addEventListener("drop",event=>{
 });
 window.addEventListener("storage",event=>{
   if (event.key !== KEY && event.key !== null) return;
-  if (modal.open || dragging || document.activeElement.matches(".figures input")) {
+  if (modal.open || dragging || document.activeElement.matches(".figures input,.column-name")) {
     blocked = true;
     warning("Las pizarras cambiaron en otra pestaña. Copiá los cambios que quieras conservar y recargá la página para continuar.");
     return;

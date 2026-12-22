@@ -11,8 +11,8 @@
   <link rel="icon" href="../assets/favicon.svg">
   <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="note.css">
-  <script defer src="note.js"></script>
+  <link rel="stylesheet" href="note.css?v=2">
+  <script defer src="note.js?v=2"></script>
 </head>
 <body>
   <header>
@@ -50,13 +50,13 @@
             <h2 id="costTitle">Costo de adquisición</h2>
             <button class="icon-btn" data-action="info" aria-label="Cómo se calculan los costos" title="Cómo se calculan los costos"><span data-icon="info"></span></button>
           </div>
-          <p>Ejemplo editable en ARS</p>
+          <p>Importes en pesos argentinos</p>
         </div>
       </div>
       <div class="figures">
-        <label>Inversión<span class="money"><input id="investment" inputmode="decimal" autocomplete="off" aria-label="Inversión en pesos argentinos" maxlength="18" placeholder="0"></span></label>
-        <label>Leads<input id="leads" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="0"></label>
-        <label>Ventas<input id="sales" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="0" aria-label="Ventas a clientes nuevos"></label>
+        <label>Inversión<span class="money"><input id="investment" inputmode="decimal" autocomplete="off" aria-label="Inversión en pesos argentinos" maxlength="18"></span></label>
+        <label>Leads<input id="leads" inputmode="numeric" autocomplete="off" maxlength="10"></label>
+        <label>Ventas<input id="sales" inputmode="numeric" autocomplete="off" maxlength="10" aria-label="Ventas a clientes nuevos"></label>
       </div>
       <div class="results" aria-live="polite" aria-atomic="true">
         <div>Costo por lead<output id="cpl" for="investment leads"></output></div>
