@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-23T17:18:32.689Z",
-  "checkedAt": "2026-12-23T17:18:32.689Z",
+  "updatedAt": "2026-12-24T17:16:17.691Z",
+  "checkedAt": "2026-12-24T17:16:17.691Z",
   "source": {
     "spreadsheetId": "1W57cUM6iFoMkjhzJeTsCp3AKWBc46k7Xesxh5mUihZs",
     "servicesSheet": "Servicios_Web",
@@ -23,9 +23,9 @@
       "title": "Crear campaña integral de meta por unica vez, embudo completo.",
       "description": "Configuro una campaña de ventas en Facebook e Instagram para un producto o grupo de productos. Defino a qué públicos mostrar tus contenidos en cada etapa de la compra.",
       "category": "Meta Ads",
-      "costo": 505000,
-      "presupuestoMinimo": 329000,
-      "presupuestoMaximo": 2007000,
+      "costo": 506000,
+      "presupuestoMinimo": 330000,
+      "presupuestoMaximo": 2008000,
       "details": [
         "Requisitos: Plataforma de meta ads configurada con metodo de pago // Tener una campaña activa // Tener contenidos aptos de productos o servicios"
       ],
@@ -53,7 +53,7 @@
       "category": "Meta Ads",
       "costo": 35000,
       "presupuestoMinimo": 72000,
-      "presupuestoMaximo": 329000,
+      "presupuestoMaximo": 330000,
       "details": [
         "Requisitos: Plataforma de meta ads configurada con metodo de pago // Tener una campaña activa // Tener contenidos aptos para clientes potenciales"
       ],
@@ -66,7 +66,7 @@
       "category": "Meta Ads",
       "costo": 35000,
       "presupuestoMinimo": 105000,
-      "presupuestoMaximo": 1010000,
+      "presupuestoMaximo": 1011000,
       "details": [
         "Requisitos: Plataforma de meta ads configurada con metodo de pago // Tener una campaña activa // Tener contenidos aptos de productos o servicios"
       ],
