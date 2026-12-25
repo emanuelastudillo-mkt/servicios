@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-24T17:16:17.691Z",
-  "checkedAt": "2026-12-24T17:16:17.691Z",
+  "updatedAt": "2026-12-25T17:14:30.648Z",
+  "checkedAt": "2026-12-25T17:14:30.648Z",
   "source": {
     "spreadsheetId": "1W57cUM6iFoMkjhzJeTsCp3AKWBc46k7Xesxh5mUihZs",
     "servicesSheet": "Servicios_Web",
@@ -25,7 +25,7 @@
       "category": "Meta Ads",
       "costo": 506000,
       "presupuestoMinimo": 330000,
-      "presupuestoMaximo": 2008000,
+      "presupuestoMaximo": 2009000,
       "details": [
         "Requisitos: Plataforma de meta ads configurada con metodo de pago // Tener una campaña activa // Tener contenidos aptos de productos o servicios"
       ],
